@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Презентации Онлайн | Создавайте, Храните, Делитесь</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      gap: 0.5rem;
+      background: none;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+      color: white;
+    }
+
+    header {
+      padding: 1.5rem 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo i {
+      color: #2563eb;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .hero {
+      padding: 3rem 0 5rem;
+      text-align: center;
+    }
+
+    .filter-panel {
+      background: #f8fafc;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    select, input[type="text"], input[type="password"] {
+      padding: 0.7rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      background: white;
+      min-width: 180px;
+    }
+
+    .search-results {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .result-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .result-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+
+    .result-card .card-body {
+      padding: 1.5rem;
+    }
+
+    .cabinet-upload-area {
+      border: 2px dashed #2563eb;
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      background: #f8fafc;
+      margin: 2rem 0;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .file-item {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .testimonial {
+      background: #f8fafc;
+      padding: 2rem;
+      border-radius: 2rem;
+      border-left: 6px solid #2563eb;
+    }
+
+    .review-form {
+      background: #f1f5f9;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stars span {
+      font-size: 1.8rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      margin-right: 0.3rem;
+    }
+
+    .stars span.active {
+      color: #fbbf24;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      margin: 1rem 0;
+      resize: vertical;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.2rem;
+    }
+
+    .badge-public {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .badge-private {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .auth-form {
+      max-width: 400px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .auth-form input {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      border-bottom-color: #2563eb;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .user-greeting {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><i class="fas fa-cloud"></i> SlideCloud</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Главная</a>
+        <a href="#library">Выбор презентаций</a>
+        <a href="#upload">Загрузить свою</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#cabinet">Личный кабинет</a>
+        <span id="userGreeting" class="user-greeting"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="home" class="container hero section">
+      <h1>Презентации Онлайн: Создавайте, Храните, Делитесь!</h1>
+      <p style="font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem;">Ваш личный центр управления презентациями.</p>
+      <a href="#library" class="btn btn-primary"><i class="fas fa-rocket"></i> Начать сейчас</a>
+    </div>
+
+    <div id="library" class="container section">
+      <h2>Выбор презентаций</h2>
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>Тема</label>
+            <select id="themeSelect">
+              <option value="">Все темы</option>
+              <option value="sport">Спорт</option>
+              <option value="study">Учёба</option>
+              <option value="history">История</option>
+              <option value="science">Наука</option>
+              <option value="art">Искусство</option>
+              <option value="technology">Технологии</option>
+              <option value="business">Бизнес</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Количество слайдов</label>
+            <select id="slidesSelect"><option value="">Любое</option></select>
+          </div>
+          <button id="searchBtn" class="btn btn-primary"><i class="fas fa-search"></i> Найти презентацию</button>
+        </div>
+      </div>
+      <div id="searchResults" class="search-results">
+        <p style="text-align: center; color: #64748b;">Пока нет публичных презентаций. Загрузите свою и сделайте её публичной!</p>
+      </div>
+    </div>
+
+    <div id="upload" class="container section">
+      <h2>Загрузите свою презентацию</h2>
+      <div id="uploadPrompt" style="text-align: center; padding: 2rem;">
+        <p style="color: #64748b;">Для загрузки презентаций необходимо войти в личный кабинет.</p>
+      </div>
+      <div id="uploadArea" style="display: none;">
+        <div class="cabinet-upload-area">
+          <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #2563eb;"></i>
+          <p>Перетащите или выберите файл</p>
+          <input type="file" id="realFileInput" accept=".pptx,.ppt,.pdf,.key,.odp,.txt,.doc,.docx,.jpg,.png" style="display: none;">
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+            <button class="btn btn-primary" onclick="document.getElementById('realFileInput').click()">
+              <i class="fas fa-folder-open"></i> Выбрать файлы
+            </button>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="makePublic" checked> 
+              <span>Сделать публичным (добавить в каталог)</span>
+            </label>
+          </div>
+        </div>
+        <div id="uploadMessage" style="text-align: center;"></div>
+      </div>
+    </div>
+
+    <div id="reviews" class="container section">
+      <h2>Отзывы</h2>
+      <div class="testimonial-grid" id="testimonialContainer"></div>
+
+      <div class="review-form">
+        <h3>Оставить отзыв</h3>
+        <div class="stars" id="starRating">
+          <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+        </div>
+        <textarea id="reviewText" placeholder="Ваш отзыв (до 500 символов)..." maxlength="500"></textarea>
+        <button id="submitReview" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Отправить</button>
+      </div>
+    </div>
+
+    <div id="cabinet" class="container section">
+      <h2><i class="fas fa-user-circle"></i> Личный кабинет</h2>
+      <div id="authContainer">
+        <div class="auth-form">
+          <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="login">Войти</div>
+            <div class="auth-tab" data-tab="register">Регистрация</div>
+          </div>
+          <div id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Логин">
+            <input type="password" id="loginPassword" placeholder="Пароль">
+            <button class="btn btn-primary" id="loginBtn" style="width: 100%;">Войти</button>
+            <p id="loginError" style="color: #dc2626; margin-top: 0.5rem; display: none;"></p>
+          </div>
+          <div id="registerForm" style="display: none;">
+            <input type="text" id="regUsername" placeholder="Придумайте логин">
+            <input type="password" id="regPassword" placeholder="Придумайте пароль">
+            <input type="password" id="regPasswordConfirm" placeholder="Повторите пароль">
+            <button class="btn btn-primary" id="registerBtn" style="width: 100%;">Зарегистрироваться</button>
+            <p id="regError" style="color: #dc2626; margin-top: 0.5rem; display: none;"></p>
+          </div>
+        </div>
+      </div>
+      <div id="cabinetContent" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <h3>Мои презентации</h3>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </div>
+        <div id="cabinetFileList" class="file-list"><p>Нет загруженных презентаций.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="container">© 2026 SlideCloud</div></footer>
+
+  <script>
+    (function() {
+      const slidesSelect = document.getElementById('slidesSelect');
+      for (let i = 1; i <= 30; i++) {
+        slidesSelect.appendChild(new Option(i, i));
+      }
+
+      // Система аутентификации
+      let currentUser = null;
+
+      function getUsers() {
+        try {
+          return JSON.parse(localStorage.getItem('slidecloud_users') || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveUsers(users) {
+        localStorage.setItem('slidecloud_users', JSON.stringify(users));
+      }
+
+      function getCurrentUser() {
+        try {
+          return JSON.parse(localStorage.getItem('slidecloud_current_user'));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setCurrentUser(user) {
+        currentUser = user;
+        if (user) {
+          localStorage.setItem('slidecloud_current_user', JSON.stringify(user));
+        } else {
+          localStorage.removeItem('slidecloud_current_user');
+        }
+        updateUIForAuth();
+      }
+
+      function updateUIForAuth() {
+        const userGreeting = document.getElementById('userGreeting');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const uploadArea = document.getElementById('uploadArea');
+        const authContainer = document.getElementById('authContainer');
+        const cabinetContent = document.getElementById('cabinetContent');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const authTabs = document.querySelectorAll('.auth-tab');
+
+        if (currentUser) {
+          userGreeting.innerHTML = `<i class="fas fa-user"></i> ${currentUser.username}`;
+          uploadPrompt.style.display = 'none';
+          uploadArea.style.display = 'block';
+          authContainer.style.display = 'none';
+          cabinetContent.style.display = 'block';
+          updateCabinet();
+        } else {
+          userGreeting.innerHTML = '';
+          uploadPrompt.style.display = 'block';
+          uploadArea.style.display = 'none';
+          authContainer.style.display = 'block';
+          cabinetContent.style.display = 'none';
+          // Сброс форм
+          loginForm.style.display = 'block';
+          registerForm.style.display = 'none';
+          authTabs[0].classList.add('active');
+          authTabs[1].classList.remove('active');
+          document.getElementById('loginUsername').value = '';
+          document.getElementById('loginPassword').value = '';
+          document.getElementById('regUsername').value = '';
+          document.getElementById('regPassword').value = '';
+          document.getElementById('regPasswordConfirm').value = '';
+          document.getElementById('loginError').style.display = 'none';
+          document.getElementById('regError').style.display = 'none';
+        }
+      }
+
+      // Обработчики вкладок авторизации
+      document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          if (tab.dataset.tab === 'login') {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+          } else {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+          }
+        });
+      });
+
+      // Регистрация
+      document.getElementById('registerBtn').addEventListener('click', () => {
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+        const regError = document.getElementById('regError');
+
+        if (!username || !password) {
+          regError.textContent = 'Заполните все поля';
+          regError.style.display = 'block';
+          return;
+        }
+
+        if (password !== passwordConfirm) {
+          regError.textContent = 'Пароли не совпадают';
+          regError.style.display = 'block';
+          return;
+        }
+
+        if (password.length < 4) {
+          regError.textContent = 'Пароль должен быть не менее 4 символов';
+          regError.style.display = 'block';
+          return;
+        }
+
+        const users = getUsers();
+        if (users[username]) {
+          regError.textContent = 'Пользователь с таким логином уже существует';
+          regError.style.display = 'block';
+          return;
+        }
+
+        users[username] = { password, files: [] };
+        saveUsers(users);
+        setCurrentUser({ username });
+        alert('Регистрация успешна!');
+      });
+
+      // Вход
+      document.getElementById('loginBtn').addEventListener('click', () => {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const loginError = document.getElementById('loginError');
+
+        if (!username || !password) {
+          loginError.textContent = 'Заполните все поля';
+          loginError.style.display = 'block';
+          return;
+        }
+
+        const users = getUsers();
+        if (!users[username] || users[username].password !== password) {
+          loginError.textContent = 'Неверный логин или пароль';
+          loginError.style.display = 'block';
+          return;
+        }
+
+        setCurrentUser({ username });
+      });
+
+      // Выход
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        if (confirm('Выйти из аккаунта?')) {
+          setCurrentUser(null);
+        }
+      });
+
+      // Получение презентаций пользователя
+      function getUserPresentations() {
+        if (!currentUser) return [];
+        try {
+          return JSON.parse(localStorage.getItem(`slidecloud_files_${currentUser.username}`) || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveUserPresentations(presentations) {
+        if (!currentUser) return;
+        localStorage.setItem(`slidecloud_files_${currentUser.username}`, JSON.stringify(presentations));
+      }
+
+      // Получение всех публичных презентаций
+      function getAllPublicPresentations() {
+        const allPres = [];
+        const users = getUsers();
+        
+        for (const username in users) {
+          try {
+            const userFiles = JSON.parse(localStorage.getItem(`slidecloud_files_${username}`) || '[]');
+            userFiles.forEach(file => {
+              if (file.public) {
+                allPres.push({
+                  ...file,
+                  author: username,
+                  title: file.name,
+                  theme: file.theme || 'other'
+                });
+              }
+            });
+          } catch (e) {}
+        }
+        
+        return allPres;
+      }
+
+      // Отображение результатов поиска
+      function displayResults(pres) {
+        const resultsContainer = document.getElementById('searchResults');
+        if (!pres.length) {
+          resultsContainer.innerHTML = '<p style="text-align: center; color: #64748b;">Пока нет публичных презентаций. Загрузите свою и сделайте её публичной!</p>';
+          return;
+        }
+        resultsContainer.innerHTML = pres.map(p => `
+          <div class="result-card">
+            <div class="card-body">
+              <h3>📄 ${p.name || p.title}</h3>
+              <p>Автор: ${p.author || 'Неизвестный'}</p>
+              <span class="badge badge-public">Публичная</span>
+              <button class="btn btn-primary btn-sm download-public" style="margin-top: 1rem; width: 100%;">
+                <i class="fas fa-download"></i> Скачать
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.download-public').forEach((btn, index) => {
+          btn.addEventListener('click', () => {
+            const presentation = pres[index];
+            const byteCharacters = atob(presentation.data);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: presentation.type || 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = presentation.name;
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+        });
+      }
+
+      // Поиск
+      document.getElementById('searchBtn').addEventListener('click', () => {
+        const theme = document.getElementById('themeSelect').value;
+        let allPres = getAllPublicPresentations();
+        if (theme) allPres = allPres.filter(p => p.theme === theme);
+        displayResults(allPres);
+      });
+
+      // Загрузка файлов
+      const fileInput = document.getElementById('realFileInput');
+      const makePublicCheckbox = document.getElementById('makePublic');
+
+      function updateCabinet() {
+        if (!currentUser) return;
+        const cabinetList = document.getElementById('cabinetFileList');
+        const userFiles = getUserPresentations();
+        
+        if (!userFiles.length) {
+          cabinetList.innerHTML = '<p>Нет загруженных презентаций.</p>';
+          return;
+        }
+        
+        cabinetList.innerHTML = userFiles.map((f, index) => `
+          <div class="file-item">
+            <div>
+              <span>📄 ${f.name} (${(f.size / 1024).toFixed(1)} КБ)</span>
+              <span class="badge ${f.public ? 'badge-public' : 'badge-private'}">${f.public ? 'Публичная' : 'Приватная'}</span>
+              <select class="theme-select" data-index="${index}" style="margin-left: 1rem; padding: 0.3rem; border-radius: 10px;">
+                <option value="other" ${f.theme === 'other' ? 'selected' : ''}>Другое</option>
+                <option value="sport" ${f.theme === 'sport' ? 'selected' : ''}>Спорт</option>
+                <option value="study" ${f.theme === 'study' ? 'selected' : ''}>Учёба</option>
+                <option value="history" ${f.theme === 'history' ? 'selected' : ''}>История</option>
+                <option value="science" ${f.theme === 'science' ? 'selected' : ''}>Наука</option>
+                <option value="art" ${f.theme === 'art' ? 'selected' : ''}>Искусство</option>
+                <option value="technology" ${f.theme === 'technology' ? 'selected' : ''}>Технологии</option>
+                <option value="business" ${f.theme === 'business' ? 'selected' : ''}>Бизнес</option>
+              </select>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-primary btn-sm open-file" data-index="${index}">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn btn-primary btn-sm download-file" data-index="${index}">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="btn btn-primary btn-sm toggle-visibility" data-index="${index}">
+                <i class="fas ${f.public ? 'fa-lock' : 'fa-globe'}"></i>
+              </button>
+              <button class="btn btn-primary btn-sm delete-file" data-index="${index}">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        attachCabinetEvents();
+      }
+
+      function attachCabinetEvents() {
+        document.querySelectorAll('.theme-select').forEach(select => {
+          select.addEventListener('change', (e) => {
+            const index = parseInt(e.target.dataset.index);
+            const files = getUserPresentations();
+            files[index].theme = e.target.value;
+            saveUserPresentations(files);
+          });
+        });
+
+        document.querySelectorAll('.open-file').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const index = parseInt(btn.dataset.index);
+            const files = getUserPresentations();
+            const file = files[index];
+            const byteCharacters = atob(file.data);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: file.type || 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+          });
+        });
+
+        document.querySelectorAll('.download-file').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const index = parseInt(btn.dataset.index);
+            const files = getUserPresentations();
+            const file = files[index];
+            const byteCharacters = atob(file.data);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: file.type || 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = file.name;
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+        });
+
+        document.querySelectorAll('.toggle-visibility').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const index = parseInt(btn.dataset.index);
+            const files = getUserPresentations();
+            files[index].public = !files[index].public;
+            saveUserPresentations(files);
+            updateCabinet();
+          });
+        });
+
+        document.querySelectorAll('.delete-file').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const index = parseInt(btn.dataset.index);
+            const files = getUserPresentations();
+            files.splice(index, 1);
+            saveUserPresentations(files);
+            updateCabinet();
+          });
+        });
+      }
+
+      fileInput.addEventListener('change', (e) => {
+        if (!currentUser) return;
+        const files = Array.from(e.target.files);
+        const currentFiles = getUserPresentations();
+        const isPublic = makePublicCheckbox.checked;
+        
+        let processed = 0;
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            currentFiles.push({
+              name: file.name,
+              size: file.size,
+              type: file.type,
+              data: e.target.result.split(',')[1],
+              lastModified: file.lastModified,
+              public: isPublic,
+              theme: 'other'
+            });
+            
+            processed++;
+            if (processed === files.length) {
+              saveUserPresentations(currentFiles);
+              document.getElementById('uploadMessage').innerHTML = 
+                `<span style="color:green;">✓ Файлы добавлены ${isPublic ? 'и опубликованы' : '(приватные)'}</span>`;
+              updateCabinet();
+              fileInput.value = '';
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Отзывы
+      const stars = document.querySelectorAll('#starRating span');
+      let currentRating = 0;
+      stars.forEach(s => {
+        s.addEventListener('click', () => {
+          currentRating = parseInt(s.dataset.value);
+          stars.forEach((st, i) => st.classList.toggle('active', i < currentRating));
+        });
+      });
+
+      function getReviews() {
+        try {
+          return JSON.parse(localStorage.getItem('slidecloud_reviews') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveReviews(reviews) {
+        localStorage.setItem('slidecloud_reviews', JSON.stringify(reviews));
+      }
+
+      function renderReviews() {
+        const reviews = getReviews();
+        const container = document.getElementById('testimonialContainer');
+        if (!reviews.length) {
+          container.innerHTML = '<p>Пока нет отзывов. Будьте первым!</p>';
+          return;
+        }
+        container.innerHTML = reviews.map(r => `
+          <div class="testimonial">
+            <div>${'⭐'.repeat(r.rating)}</div>
+            <p>"${r.text}"</p>
+            <strong>— ${r.author || 'Пользователь'}</strong>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('submitReview').addEventListener('click', () => {
+        const text = document.getElementById('reviewText').value.trim();
+        if (!currentRating || !text) return alert('Поставьте оценку и напишите отзыв.');
+        const reviews = getReviews();
+        reviews.unshift({ rating: currentRating, text, author: currentUser ? currentUser.username : 'Гость' });
+        saveReviews(reviews);
+        renderReviews();
+        document.getElementById('reviewText').value = '';
+        stars.forEach(s => s.classList.remove('active'));
+        currentRating = 0;
+      });
+
+      // Инициализация
+      currentUser = getCurrentUser();
+      setCurrentUser(currentUser);
+      updateUIForAuth();
+      renderReviews();
+      displayResults(getAllPublicPresentations());
+    })();
+  </script>
+</body>
+</html>
